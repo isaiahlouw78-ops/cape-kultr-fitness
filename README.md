@@ -1,2 +1,2 @@
-# cape-kulter-fitness
+# cape-kultr-fitness
 Online Fitness and Training programs
