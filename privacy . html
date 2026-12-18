@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — CAPE KULTUR</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; color: #111; line-height: 1.65; }
+    h1 { margin-bottom: 16px; }
+    h2 { margin-top: 24px; margin-bottom: 8px; font-size: 18px; }
+    a { color: #D94E1F; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy — Cape Kultur</h1>
+  <p>Effective date: 2026</p>
+  <h2>Information We Collect</h2>
+  <p>When you visit our site or purchase a digital training program, our payment provider (e.g., Paystack) collects the contact and billing details required to process your order securely. We never store your card details.</p>
+  <h2>Cookies &amp; Advertising Analytics</h2>
+  <p>This website uses standard tracking tools (such as the Meta Pixel and Google Tag) to measure ad performance, understand website visits, and improve our marketing campaigns.</p>
+  <h2>Contact</h2>
+  <p>For questions about your order or data, contact us at: <strong>hello@capekultur.co.za</strong> (replace with your real email).</p>
+  <p><a href="index.html">&larr; Back to Cape Kultur</a></p>
+</body>
+</html>
