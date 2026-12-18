@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CAPE KULTUR — Online Fitness Training</title>
-  <!-- STEP 4 LATER: PASTE BASE META PIXEL & GOOGLE TAG (GA4/ADS) RIGHT BELOW -->
-
-  <!-- END TRACKING TAGS -->
+  <!-- META PIXEL & GOOGLE TAG GO RIGHT HERE LATER -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
@@ -22,7 +20,6 @@
     }
     a { text-decoration: none; color: inherit; }
 
-    /* Black header bar seamlessly frames your black-background logo */
     .topbar {
       background: #000000;
       color: #FFFFFF;
@@ -70,13 +67,12 @@
       padding: 0 24px;
     }
 
-    /* Hero */
     .hero {
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 48px;
       align-items: center;
-      padding: 60px 0 52px;
+      padding: 56px 0 48px;
     }
     .eyebrow {
       display: inline-flex;
@@ -136,24 +132,18 @@
       color: #6B7280;
     }
 
-    /* Staggered vertical hero photos */
-    .hero-images {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      align-items: start;
-    }
-    .hero-images img {
+    .hero-photo {
       width: 100%;
-      aspect-ratio: 3 / 4;
+    }
+    .hero-photo img {
+      width: 100%;
+      max-height: 540px;
       object-fit: cover;
       object-position: top center;
       display: block;
       background: #F3F4F6;
     }
-    .img-offset { margin-top: 40px; }
 
-    /* Numbered pillars */
     .pillars {
       border-top: 1px solid #111111;
       border-bottom: 1px solid #111111;
@@ -176,12 +166,22 @@
     .pillar-item:last-child { border-right: none; padding-right: 0; }
     .pillar-num { color: #6B7280; font-weight: 400; }
 
-    /* Landscape action strip */
+    .banner-photo {
+      padding-top: 44px;
+    }
+    .banner-photo img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      background: #F3F4F6;
+    }
     .gallery-strip {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
-      padding: 44px 0 8px;
+      padding: 16px 0 8px;
     }
     .gallery-strip img {
       width: 100%;
@@ -191,7 +191,6 @@
       background: #F3F4F6;
     }
 
-    /* Sections */
     .section {
       padding: 60px 0;
       border-bottom: 1px solid #E5E7EB;
@@ -231,7 +230,6 @@
       color: #4B5563;
     }
 
-    /* Pricing */
     .pricing-section {
       padding: 68px 0;
       text-align: center;
@@ -246,9 +244,10 @@
     }
     .price-tag {
       font-family: 'Oswald', sans-serif;
-      font-size: 56px;
+      font-size: 44px;
       font-weight: 700;
-      line-height: 1;
+      line-height: 1.05;
+      text-transform: uppercase;
       margin: 8px 0 8px;
       color: #0B0B0B;
     }
@@ -276,7 +275,6 @@
       margin-top: 14px;
     }
 
-    /* FAQ */
     .faq-item {
       border-top: 1px solid #E5E7EB;
       padding: 18px 0;
@@ -293,7 +291,6 @@
       color: #4B5563;
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid #111111;
       padding: 28px 0 40px;
@@ -317,8 +314,7 @@
 
     @media (max-width: 860px) {
       .nav-links { display: none; }
-      .hero { grid-template-columns: 1fr; padding: 40px 0; gap: 36px; }
-      .img-offset { margin-top: 24px; }
+      .hero { grid-template-columns: 1fr; padding: 40px 0; gap: 32px; }
       .pillars { grid-template-columns: 1fr 1fr; gap: 12px; }
       .pillar-item { border-right: none; padding: 4px 0; }
       .gallery-strip { grid-template-columns: 1fr; }
@@ -332,15 +328,15 @@
   <header class="topbar">
     <div class="nav-inner">
       <a href="#">
-        <img src="logo.jpg.png" alt="CAPE KULTUR — Established 2026" class="logo-img">
+        <img src="logo.jpg" alt="CAPE KULTUR — Established 2026" class="logo-img">
       </a>
       <nav class="nav-links">
         <a href="#programs">Programs</a>
         <a href="#whats-included">What's Included</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#pricing">Early Access</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a href="#pricing" class="nav-cta">Join Now</a>
+      <a href="#pricing" class="nav-cta">Early Access</a>
     </div>
   </header>
 
@@ -356,24 +352,26 @@
           Structured strength and conditioning programs built for men and women who train with purpose. Every session, set, and progression tracked inside one clean Google Sheet.
         </p>
         <div class="cta-row">
-          <a href="#pricing" class="btn-primary">Get Instant Access — R499 &rarr;</a>
-          <span class="cta-meta">Once-off payment &middot; No contracts</span>
+          <a href="#pricing" class="btn-primary">Join Early Access →</a>
+          <span class="cta-meta">First programs dropping soon</span>
         </div>
       </div>
 
-      <div class="hero-images">
+      <div class="hero-photo">
         <img src="IMG_1699.jpg" alt="Female athlete pulling heavy sled rope">
-        <img src="runner.jpg" alt="Athlete running along the coast" class="img-offset">
       </div>
     </section>
 
     <div class="pillars" id="programs">
       <div class="pillar-item"><span class="pillar-num">01 /</span> Structured Plans</div>
-      <div class="pillar-item"><span class="pillar-num">02 /</span> Men &amp; Women</div>
+      <div class="pillar-item"><span class="pillar-num">02 /</span> Men & Women</div>
       <div class="pillar-item"><span class="pillar-num">03 /</span> Real Progression</div>
-      <div class="pillar-item"><span class="pillar-num">04 /</span> Instant Access</div>
+      <div class="pillar-item"><span class="pillar-num">04 /</span> Trackable Sheets</div>
     </div>
 
+    <div class="banner-photo">
+      <img src="IMG_1700.jpg" alt="Athletes sprinting on an outdoor running track">
+    </div>
     <div class="gallery-strip">
       <img src="IMG_1701.jpg" alt="Athlete recovering and stretching on gym floor">
       <img src="IMG_1698.jpg" alt="Athletes completing high-intensity bar work">
@@ -390,7 +388,7 @@
             <p>Open your program right on your phone at the gym. Every exercise, set, rep range, and rest period is laid out cleanly.</p>
           </div>
           <div class="feature-box">
-            <h3>Strength &amp; Conditioning Focus</h3>
+            <h3>Strength & Conditioning Focus</h3>
             <p>Real training splits designed for both male and female athletes working to build strength, endurance, and discipline.</p>
           </div>
           <div class="feature-box">
@@ -399,7 +397,7 @@
           </div>
           <div class="feature-box">
             <h3>Once-Off Ownership</h3>
-            <p>No monthly debit orders or locked apps. Pay once, save your permanent copy, and train on your own schedule.</p>
+            <p>No monthly debit orders or locked apps. Pay once when we launch, save your permanent copy, and train on your own schedule.</p>
           </div>
         </div>
       </div>
@@ -410,19 +408,18 @@
         <span class="eyebrow-dot"></span>
         Cape Kultur Program
       </div>
-      <h2>Start Training Today</h2>
+      <h2>Be First When We Drop</h2>
       <div class="pricing-card">
-        <div class="price-tag">R499</div>
-        <p class="price-sub">Once-off payment &middot; Instant digital delivery</p>
+        <div class="price-tag">Coming Soon</div>
+        <p class="price-sub">Our first wave of online training programs is being finalised.</p>
         <ul class="price-bullets">
-          <li>+ Complete Google Sheet workout program</li>
-          <li>+ Clear sets, reps &amp; rest periods</li>
+          <li>+ Full Google Sheet workout program</li>
+          <li>+ Clear sets, reps & rest periods</li>
           <li>+ Weekly progression tracker</li>
           <li>+ Lifetime access to your personal copy</li>
         </ul>
-        <!-- STEP 2: REPLACE THIS HREF WITH YOUR PAYSTACK PAYMENT PAGE LINK -->
-        <a href="https://wa.me/27000000000?text=Hi%20Cape%20Kultur%2C%20I%20want%20to%20buy%20the%20training%20program" class="btn-primary" style="width: 100%; text-align: center;">Buy Now &amp; Get Access &rarr;</a>
-        <p class="secure-note">Replace the link above with your Paystack URL (or your real WhatsApp number).</p>
+        <a href="https://wa.me/27000000000?text=Hi%20Cape%20Kultur%2C%20please%20add%20me%20to%20early%20access%20for%20the%20training%20programs" class="btn-primary" style="width: 100%; text-align: center;">Enquire on WhatsApp →</a>
+        <p class="secure-note">Replace 27000000000 in the code with your real WhatsApp number (no leading 0).</p>
       </div>
     </section>
 
@@ -433,8 +430,8 @@
         </div>
         <div>
           <div class="faq-item">
-            <h3>How do I receive my program after paying?</h3>
-            <p>Right after checkout you'll land on our confirmation page with a direct button to open your Google Sheet. Click <strong>File &rarr; Make a copy</strong> to save your editable version.</p>
+            <h3>How do I receive my program once released?</h3>
+            <p>Right after checkout you'll get a direct link to open your Google Sheet. Tap <strong>File → Make a copy</strong> to save your editable version.</p>
           </div>
           <div class="faq-item">
             <h3>Is this for men or women?</h3>
@@ -451,10 +448,10 @@
 
   <footer class="wrap">
     <div class="footer-inner">
-      <span>&copy; 2026 Cape Kultur &middot; Established 2026</span>
+      <span>© 2026 Cape Kultur · Established 2026</span>
       <div class="footer-links">
         <a href="privacy.html">Privacy Policy</a>
-        <a href="#pricing">Programs</a>
+        <a href="#pricing">Early Access</a>
       </div>
     </div>
   </footer>
