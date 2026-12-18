@@ -4,12 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CAPE KULTUR — Online Fitness Training</title>
-  <!-- META PIXEL & GOOGLE TAG GO RIGHT HERE LATER -->
+  <!-- STEP 4 LATER: PASTE BASE META PIXEL & GOOGLE TAG (GA4/ADS) RIGHT BELOW -->
+
+  <!-- END TRACKING TAGS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #FFFFFF;
@@ -19,11 +22,10 @@
     }
     a { text-decoration: none; color: inherit; }
 
-    /* Top black bar makes your black-background logo blend seamlessly */
+    /* Black header bar seamlessly frames your black-background logo */
     .topbar {
       background: #000000;
       color: #FFFFFF;
-      border-bottom: 1px solid #111111;
     }
     .nav-inner {
       max-width: 1120px;
@@ -33,11 +35,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-    }
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
     .logo-img {
       height: 52px;
@@ -54,6 +51,7 @@
       text-transform: uppercase;
       color: #E5E7EB;
     }
+    .nav-links a:hover { color: #FFFFFF; }
     .nav-cta {
       border: 1px solid #FFFFFF;
       padding: 9px 18px;
@@ -66,18 +64,19 @@
     }
     .nav-cta:hover { background: #FFFFFF; color: #000000; }
 
-    /* Hero section */
     .wrap {
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
     }
+
+    /* Hero */
     .hero {
       display: grid;
       grid-template-columns: 1.05fr 1fr;
       gap: 48px;
       align-items: center;
-      padding: 64px 0 56px;
+      padding: 60px 0 52px;
     }
     .eyebrow {
       display: inline-flex;
@@ -110,7 +109,7 @@
     .hero-sub {
       font-size: 16px;
       color: #374151;
-      max-width: 440px;
+      max-width: 450px;
       margin-bottom: 30px;
     }
     .cta-row {
@@ -137,7 +136,7 @@
       color: #6B7280;
     }
 
-    /* Editorial female + male staggered image pair */
+    /* Staggered vertical hero photos */
     .hero-images {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -152,9 +151,9 @@
       display: block;
       background: #F3F4F6;
     }
-    .img-male { margin-top: 42px; }
+    .img-offset { margin-top: 40px; }
 
-    /* Pillar strip */
+    /* Numbered pillars */
     .pillars {
       border-top: 1px solid #111111;
       border-bottom: 1px solid #111111;
@@ -177,9 +176,24 @@
     .pillar-item:last-child { border-right: none; padding-right: 0; }
     .pillar-num { color: #6B7280; font-weight: 400; }
 
-    /* Content sections */
+    /* Landscape action strip */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding: 44px 0 8px;
+    }
+    .gallery-strip img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      display: block;
+      background: #F3F4F6;
+    }
+
+    /* Sections */
     .section {
-      padding: 64px 0;
+      padding: 60px 0;
       border-bottom: 1px solid #E5E7EB;
     }
     .section-grid {
@@ -206,10 +220,10 @@
       padding-top: 14px;
     }
     .feature-box h3 {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       margin-bottom: 6px;
     }
     .feature-box p {
@@ -217,13 +231,14 @@
       color: #4B5563;
     }
 
-    /* Pricing block */
+    /* Pricing */
     .pricing-section {
-      padding: 72px 0;
+      padding: 68px 0;
       text-align: center;
+      border-bottom: 1px solid #E5E7EB;
     }
     .pricing-card {
-      max-width: 560px;
+      max-width: 540px;
       margin: 28px auto 0;
       border: 1px solid #111111;
       padding: 40px 28px;
@@ -234,7 +249,7 @@
       font-size: 56px;
       font-weight: 700;
       line-height: 1;
-      margin: 10px 0 8px;
+      margin: 8px 0 8px;
       color: #0B0B0B;
     }
     .price-sub {
@@ -251,7 +266,7 @@
       color: #1F2937;
     }
     .price-bullets li {
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid #E5E7EB;
     }
     .price-bullets li:last-child { border-bottom: none; }
@@ -259,9 +274,26 @@
       font-size: 12px;
       color: #6B7280;
       margin-top: 14px;
-      letter-spacing: 0.03em;
     }
 
+    /* FAQ */
+    .faq-item {
+      border-top: 1px solid #E5E7EB;
+      padding: 18px 0;
+    }
+    .faq-item:last-child { border-bottom: 1px solid #E5E7EB; }
+    .faq-item h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #111111;
+    }
+    .faq-item p {
+      font-size: 14px;
+      color: #4B5563;
+    }
+
+    /* Footer */
     footer {
       border-top: 1px solid #111111;
       padding: 28px 0 40px;
@@ -277,14 +309,19 @@
       flex-wrap: wrap;
       gap: 12px;
     }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a:hover { color: #111111; }
 
-    /* Mobile responsive */
     @media (max-width: 860px) {
       .nav-links { display: none; }
       .hero { grid-template-columns: 1fr; padding: 40px 0; gap: 36px; }
-      .img-male { margin-top: 24px; }
+      .img-offset { margin-top: 24px; }
       .pillars { grid-template-columns: 1fr 1fr; gap: 12px; }
       .pillar-item { border-right: none; padding: 4px 0; }
+      .gallery-strip { grid-template-columns: 1fr; }
       .section-grid { grid-template-columns: 1fr; gap: 24px; }
       .feature-list { grid-template-columns: 1fr; }
     }
@@ -294,13 +331,14 @@
 
   <header class="topbar">
     <div class="nav-inner">
-      <a href="#" class="logo-wrap">
+      <a href="#">
         <img src="logo.jpg.png" alt="CAPE KULTUR — Established 2026" class="logo-img">
       </a>
       <nav class="nav-links">
         <a href="#programs">Programs</a>
         <a href="#whats-included">What's Included</a>
         <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <a href="#pricing" class="nav-cta">Join Now</a>
     </div>
@@ -311,83 +349,113 @@
       <div>
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
-          Cape Kultur Online Fitness Training
+          Cape Kultur Online Training
         </div>
-        <h1>Built for<br>Real Results</h1>
+        <h1>Put In<br>The Work.<br>See It Pay Off.</h1>
         <p class="hero-sub">
-          Structured strength and conditioning programs built for men and women who want clear progression—not random workouts. Delivered instantly in a clean, trackable Google Sheet.
+          Structured strength and conditioning programs built for men and women who train with purpose. Every session, set, and progression tracked inside one clean Google Sheet.
         </p>
         <div class="cta-row">
-          <a href="#pricing" class="btn-primary">Join Now — R499 →</a>
-          <span class="cta-meta">Once-off payment · Instant access</span>
+          <a href="#pricing" class="btn-primary">Get Instant Access — R499 &rarr;</a>
+          <span class="cta-meta">Once-off payment &middot; No contracts</span>
         </div>
       </div>
 
       <div class="hero-images">
-        <img src="hero-female.jpg" alt="Female athlete training indoors with kettlebell">
-        <img src="hero-male.jpg" alt="Male athlete training indoors with dumbbell" class="img-male">
+        <img src="IMG_1699.jpg" alt="Female athlete pulling heavy sled rope">
+        <img src="runner.jpg" alt="Athlete running along the coast" class="img-offset">
       </div>
     </section>
 
     <div class="pillars" id="programs">
       <div class="pillar-item"><span class="pillar-num">01 /</span> Structured Plans</div>
-      <div class="pillar-item"><span class="pillar-num">02 /</span> Men & Women</div>
-      <div class="pillar-item"><span class="pillar-num">03 /</span> Progress Tracking</div>
+      <div class="pillar-item"><span class="pillar-num">02 /</span> Men &amp; Women</div>
+      <div class="pillar-item"><span class="pillar-num">03 /</span> Real Progression</div>
       <div class="pillar-item"><span class="pillar-num">04 /</span> Instant Access</div>
+    </div>
+
+    <div class="gallery-strip">
+      <img src="IMG_1701.jpg" alt="Athlete recovering and stretching on gym floor">
+      <img src="IMG_1698.jpg" alt="Athletes completing high-intensity bar work">
     </div>
 
     <section class="section" id="whats-included">
       <div class="section-grid">
         <div>
-          <h2>Everything You Need. Nothing You Don't.</h2>
+          <h2>Built for Consistency. Zero Guesswork.</h2>
         </div>
         <div class="feature-list">
           <div class="feature-box">
-            <h3>Step-by-Step Training Sheet</h3>
-            <p>Every exercise, set, rep range, and rest period laid out cleanly in an easy-to-use Google Sheet you can open right on your phone.</p>
+            <h3>Trackable Google Sheet Plan</h3>
+            <p>Open your program right on your phone at the gym. Every exercise, set, rep range, and rest period is laid out cleanly.</p>
           </div>
           <div class="feature-box">
-            <h3>Built for Strength & Structure</h3>
-            <p>Balanced programming designed for both male and female athletes focused on building muscle, endurance, and consistency.</p>
+            <h3>Strength &amp; Conditioning Focus</h3>
+            <p>Real training splits designed for both male and female athletes working to build strength, endurance, and discipline.</p>
           </div>
           <div class="feature-box">
-            <h3>Weekly Progression Tracking</h3>
-            <p>Log your weights and reps directly inside your copy of the sheet so you can see real, measurable progress every single week.</p>
+            <h3>Log Every Single Session</h3>
+            <p>Track your working weights and reps week by week inside your personal copy so progression stays measurable.</p>
           </div>
           <div class="feature-box">
-            <h3>No Subscriptions or Lock-In</h3>
-            <p>Pay once, make your own permanent copy, and train on your schedule from anywhere without monthly contracts.</p>
+            <h3>Once-Off Ownership</h3>
+            <p>No monthly debit orders or locked apps. Pay once, save your permanent copy, and train on your own schedule.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="pricing-section" id="pricing">
-      <div class="eyebrow" style="justify-content:center;">
+      <div class="eyebrow" style="justify-content: center;">
         <span class="eyebrow-dot"></span>
         Cape Kultur Program
       </div>
       <h2>Start Training Today</h2>
       <div class="pricing-card">
         <div class="price-tag">R499</div>
-        <p class="price-sub">Once-off payment · Instant digital delivery</p>
+        <p class="price-sub">Once-off payment &middot; Instant digital delivery</p>
         <ul class="price-bullets">
-          <li>+ Full Google Sheet workout program</li>
-          <li>+ Structured sets, reps & rest guidance</li>
-          <li>+ Personal progress tracking template</li>
-          <li>+ Lifetime access to your copy</li>
+          <li>+ Complete Google Sheet workout program</li>
+          <li>+ Clear sets, reps &amp; rest periods</li>
+          <li>+ Weekly progression tracker</li>
+          <li>+ Lifetime access to your personal copy</li>
         </ul>
-        <!-- REPLACE THE HREF BELOW WITH YOUR REAL PAYSTACK OR WHATSAPP LINK -->
-        <a href="https://wa.me/27000000000?text=Hi%20Cape%20Kultur%2C%20I%20want%20to%20join%20the%20training%20program" class="btn-primary" style="width:100%; text-align:center;">Get Instant Access →</a>
-        <p class="secure-note">Replace the link above with your Paystack checkout or WhatsApp number.</p>
+        <!-- STEP 2: REPLACE THIS HREF WITH YOUR PAYSTACK PAYMENT PAGE LINK -->
+        <a href="https://wa.me/27000000000?text=Hi%20Cape%20Kultur%2C%20I%20want%20to%20buy%20the%20training%20program" class="btn-primary" style="width: 100%; text-align: center;">Buy Now &amp; Get Access &rarr;</a>
+        <p class="secure-note">Replace the link above with your Paystack URL (or your real WhatsApp number).</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" style="border-bottom: none;">
+      <div class="section-grid">
+        <div>
+          <h2>Common Questions</h2>
+        </div>
+        <div>
+          <div class="faq-item">
+            <h3>How do I receive my program after paying?</h3>
+            <p>Right after checkout you'll land on our confirmation page with a direct button to open your Google Sheet. Click <strong>File &rarr; Make a copy</strong> to save your editable version.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is this for men or women?</h3>
+            <p>Both. The training structure is built around core strength, conditioning, and progressive overload tailored to your own working weights.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Do I need an expensive app?</h3>
+            <p>No. Google Sheets is completely free on iPhone, Android, and desktop.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
     <div class="footer-inner">
-      <span>© 2026 Cape Kultur · Established 2026</span>
-      <span>Online Fitness Training</span>
+      <span>&copy; 2026 Cape Kultur &middot; Established 2026</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="#pricing">Programs</a>
+      </div>
     </div>
   </footer>
 
